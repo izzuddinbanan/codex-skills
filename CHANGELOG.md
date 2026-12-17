@@ -80,3 +80,36 @@ Evidence: Observed Flutter uninstall fallback after a version downgrade despite 
 Validation: Skill frontmatter valid; actual failure baseline; fresh-context scenario refused downgrade and required verified backup/signing checks.
 
 - verification-before-completion 1.0.1
+
+## 2026-12-17T12:21:47+08:00
+
+Reason: Add product design, motion and engineering delivery skills with guarded installation
+
+Evidence: The shared collection had critique skills, fixed machine paths and an export-only workflow
+
+Validation: Eight unit tests passed, covering export, secrets, versioning, install, conflicts, rollback and synthetic MemoryCore paths
+
+- animate 1.0.0
+- engineering-delivery 1.0.0
+- memorycore 1.0.1
+- memorycore-auto-commit 1.0.1
+- memorycore-check-reminders 1.0.1
+- memorycore-forge-skill 1.0.1
+- memorycore-image-generation 1.0.1
+- memorycore-image-prompt 1.0.1
+- memorycore-interactive-story 1.0.1
+- memorycore-library 1.0.1
+- memorycore-log-decision 1.0.1
+- memorycore-manage-project 1.0.1
+- memorycore-memory-compaction 1.0.1
+- memorycore-mulahazah 1.0.1
+- memorycore-observation 1.0.1
+- memorycore-post-mortem 1.0.1
+- memorycore-save-diary 1.0.1
+- memorycore-session-briefing 1.0.1
+- memorycore-song-creation 1.0.1
+- memorycore-topic-diary 1.0.1
+- memorycore-video-generation 1.0.1
+- memorycore-work-plan 1.0.1
+- product-interface-design 1.0.0
+- skill-maintenance 1.0.3

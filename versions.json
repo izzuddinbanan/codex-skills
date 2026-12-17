@@ -1,5 +1,9 @@
 {
   "skills": {
+    "animate": {
+      "version": "1.0.0",
+      "sha256": "31ce35ac43b616c05fe302bf8cb2a5219f4e99ee69e86f88227788761e20564d"
+    },
     "antislop": {
       "version": "1.0.0",
       "sha256": "b61fbb08ae8d82983763a785387f13706a9a610ab56a45b0313af13e06452a50"
@@ -36,6 +40,10 @@
       "version": "1.0.0",
       "sha256": "1acb899b23c2bdb5af5961e7b97ba43fb2a5593822db755747ef3d5db9f825a4"
     },
+    "engineering-delivery": {
+      "version": "1.0.0",
+      "sha256": "580395b3f278b1ac2a81780bd5de331cc6f1aed062500f4c5682b578de7ac1fe"
+    },
     "executing-plans": {
       "version": "1.0.0",
       "sha256": "51dc855ca9759849339dfcc67334c47bdf05b623cc241e500f70289907917b7a"
@@ -45,84 +53,88 @@
       "sha256": "1da9182001d887c0fb8c62aeee35c8f65b438b32a30b79104baedcca9e0ebef6"
     },
     "memorycore": {
-      "version": "1.0.0",
-      "sha256": "2d25dbd20bfa37f986dcd8072c9ad856f77fc69c742e568186ff52f5b1c44496"
+      "version": "1.0.1",
+      "sha256": "73b07d98b82318c0ffd5b843eb30ed9fd6f0d1b77187777d0251899257297c46"
     },
     "memorycore-auto-commit": {
-      "version": "1.0.0",
-      "sha256": "6200c4f68840431697aad2760bef764ca98bde7175dd3017f4b82a7f23575c59"
+      "version": "1.0.1",
+      "sha256": "e0e56a06d28b80cad63a986614a14fc51ac2340d6f40b10fe9604f3b77289132"
     },
     "memorycore-check-reminders": {
-      "version": "1.0.0",
-      "sha256": "32232877f0c360eef4cc6ca7a434e3fcccd6f32674dc3954c6cb6e9249187546"
+      "version": "1.0.1",
+      "sha256": "e6dd7fcc457b04e8d3c39af0685592368fb6c30ef73c4aef8562546c26f28b49"
     },
     "memorycore-forge-skill": {
-      "version": "1.0.0",
-      "sha256": "68f3f2989c3ad6c307eb3f2547f14d33c79bf5b849a56f673b3315bef7f60b12"
+      "version": "1.0.1",
+      "sha256": "78d2858b6aade22e090a1e58b4272d94c59e23a720c64b1562738ec3285c3510"
     },
     "memorycore-image-generation": {
-      "version": "1.0.0",
-      "sha256": "0d20afb7735dc35ced30ecb4be1fba7debc3615f22f4d10f1332792683c9b0a0"
+      "version": "1.0.1",
+      "sha256": "29830071edacf65fc52774364225f820695f068b68952ee2e60e93e80410e61d"
     },
     "memorycore-image-prompt": {
-      "version": "1.0.0",
-      "sha256": "c29a8fffabd12dd1d911ef3dd8c39a8129948bb20d93b294f7700aa8b1c1397a"
+      "version": "1.0.1",
+      "sha256": "5ead9fcad1afe84010b17fbd6926aca0fabf3f418c55b5ebc91ff2811f874111"
     },
     "memorycore-interactive-story": {
-      "version": "1.0.0",
-      "sha256": "bfaf49c6f3cf2111f4c8853265e45de09ee6482516c23b2ab8e1da8f50deb95c"
+      "version": "1.0.1",
+      "sha256": "cc9ff43c08707ec52bbf4a212a706b848c9b10b245b24860369f7c70e0edd96f"
     },
     "memorycore-library": {
-      "version": "1.0.0",
-      "sha256": "4672fdf4b71fe8148f00442e0614cb5bea2438b42b0eec04a7c65fee16f78095"
+      "version": "1.0.1",
+      "sha256": "53b03a58344f51f8bcfb4ac2c4f1061081cfca5224faa51ad5f22cbf70edb3cd"
     },
     "memorycore-log-decision": {
-      "version": "1.0.0",
-      "sha256": "a410bba8fdc4a1bb9b637b4e9c460b5dda2c72954813a559280b2417854fa092"
+      "version": "1.0.1",
+      "sha256": "61b9e90b5201baebe36f3c7acf7fcee4ada4d70551dde61cf1b6c2b75c5d0815"
     },
     "memorycore-manage-project": {
-      "version": "1.0.0",
-      "sha256": "a561f4c46ad96515401e1a8363a6c827d53950c1dc71ec80429f9c981297c18c"
+      "version": "1.0.1",
+      "sha256": "253a932ea30434545b42ca05ed41be27d3c653ed434b90027e15dadb976addbf"
     },
     "memorycore-memory-compaction": {
-      "version": "1.0.0",
-      "sha256": "f6b2176c285129fcb809aea41ca520d213e5a85902d3c2f9e91a1943b7a52064"
+      "version": "1.0.1",
+      "sha256": "56a996fc75f9e4b14ade7f5dce5739760fe3b0aeea5c1c2dc5c066f4e297f55a"
     },
     "memorycore-mulahazah": {
-      "version": "1.0.0",
-      "sha256": "7e51daf5971df7ee654eb0ef276255352de560c46b99b7d63b1e03d80a13f3dd"
+      "version": "1.0.1",
+      "sha256": "c92abde916e77530fc295a31c74b8831fdbabee16c331081f6e5e467669fc05c"
     },
     "memorycore-observation": {
-      "version": "1.0.0",
-      "sha256": "15c299300ae8b37cc22f7aa8aa63e2de4aa3c5c04cf5f7a8bb05a61cfe5fffde"
+      "version": "1.0.1",
+      "sha256": "d74076df52eb474c5356d1784c9d7fe11c8aa6194cfca0e4499d0fe6c36cecad"
     },
     "memorycore-post-mortem": {
-      "version": "1.0.0",
-      "sha256": "9b36fa19a6c9ff2f0580d720b0cc4df7a7e1a48f2f2431c18b42d25af4a2e494"
+      "version": "1.0.1",
+      "sha256": "f06009dbcf4a98dec2912eb48d96f2e276a60747b0a4a50ad889025c8317347e"
     },
     "memorycore-save-diary": {
-      "version": "1.0.0",
-      "sha256": "e63232c772fae79854041030e3705a6b1dd2a11855da38b0cf8145155f3aa3ec"
+      "version": "1.0.1",
+      "sha256": "bd65d1a0ef22dd42721b2434c797893c4c07dc9fb02ebbffd21553f881fc00c0"
     },
     "memorycore-session-briefing": {
-      "version": "1.0.0",
-      "sha256": "fd0c9c49245700f7101c68560a1dd7db5743d4a10c179372c891255f64066526"
+      "version": "1.0.1",
+      "sha256": "fe8852dba13eb41506d4da79e0aa39e9f8f3b00f79a1cf4def99340e1efc93b0"
     },
     "memorycore-song-creation": {
-      "version": "1.0.0",
-      "sha256": "b283267b7f433c0bdb912dae1761f973529305ad81d6a777561d5d4de6c11736"
+      "version": "1.0.1",
+      "sha256": "cf61d5ea20bd2e78e9db4597ed102ac1e3515a40c30c1a35a4b5ad448763c78e"
     },
     "memorycore-topic-diary": {
-      "version": "1.0.0",
-      "sha256": "cd23dba52486e4b8138cb9ff702d07b0826d4b0f5d53eb723ca7fec677347f47"
+      "version": "1.0.1",
+      "sha256": "cdb61796471a0c281dec41b7d02225b957cab2518ad5694ec1bf78514cfa3528"
     },
     "memorycore-video-generation": {
-      "version": "1.0.0",
-      "sha256": "98c108868eb8e27e276f15fd20bc94388e684eaacda2029cfea6b302d096bdf7"
+      "version": "1.0.1",
+      "sha256": "22c24feddff2bd33087ebfa93210b2d53e499c7d5730d0977acec15170b2868c"
     },
     "memorycore-work-plan": {
+      "version": "1.0.1",
+      "sha256": "1991e1464421e5325827925d91cd85f4bac8024c55cf60308063490c63422721"
+    },
+    "product-interface-design": {
       "version": "1.0.0",
-      "sha256": "87fe93ff6c132c335ef75cfc8671d57831620f0e79de62f4dc03e671b2ad68a7"
+      "sha256": "cd90e117108b7876f299fdaa3b695ecd18985202f34b687f354e75374f06f66c"
     },
     "receiving-code-review": {
       "version": "1.0.0",
@@ -133,8 +145,8 @@
       "sha256": "da21da5cdf7894945c3990bdea317b1be4e2cf553831d22027558ca45a6cc45b"
     },
     "skill-maintenance": {
-      "version": "1.0.2",
-      "sha256": "06397e359672494c00e419ac4c957cad1ef7dbfafca6936a50117de506e6fc29"
+      "version": "1.0.3",
+      "sha256": "9d300ba59bf57aee6872a92b357df7155ca7979132a13489ce0f636c01930886"
     },
     "subagent-driven-development": {
       "version": "1.0.0",

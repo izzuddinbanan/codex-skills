@@ -13,26 +13,38 @@ EXCLUDED_PARTS = {'.git', '__pycache__', 'node_modules', '.venv', '.system'}
 SECRET = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----)')
 
 
+def collect_skill(skill, strict=False):
+    if not (skill / 'SKILL.md').is_file() or skill.is_symlink():
+        raise ValueError(f'Expected a regular skill directory: {skill}')
+    files = {}
+    for file in sorted(skill.rglob('*')):
+        if file.is_symlink() or getattr(file, 'is_junction', lambda: False)():
+            raise ValueError(f'Symlink requires review: {file}')
+        if not file.is_file():
+            continue
+        if any(part in EXCLUDED_PARTS for part in file.relative_to(skill).parts):
+            if strict:
+                raise ValueError(f'Unexpected file in managed skill: {file}')
+            continue
+        if file.suffix in {'.pyc', '.bak', '.log'} or file.name == '.DS_Store':
+            if strict:
+                raise ValueError(f'Unexpected file in managed skill: {file}')
+            continue
+        if file.name == '.env' or (file.name.startswith('.env.') and file.name != '.env.example'):
+            raise ValueError(f'Private environment file requires review: {file}')
+        data = file.read_bytes()
+        if SECRET.search(data):
+            raise ValueError(f'Possible credential detected; export blocked: {file}')
+        files[file.relative_to(skill).as_posix()] = data
+    return files
+
+
 def collect(source):
     result = {}
     for skill in sorted(source.iterdir()):
         if not skill.is_dir() or skill.name.startswith('.') or not (skill / 'SKILL.md').is_file():
             continue
-        files = {}
-        for file in sorted(skill.rglob('*')):
-            if file.is_symlink():
-                raise ValueError(f'Symlink requires review: {file}')
-            if not file.is_file() or any(part in EXCLUDED_PARTS for part in file.relative_to(skill).parts):
-                continue
-            if file.suffix in {'.pyc', '.bak', '.log'} or file.name == '.DS_Store':
-                continue
-            if file.name == '.env' or (file.name.startswith('.env.') and file.name != '.env.example'):
-                raise ValueError(f'Private environment file requires review: {file}')
-            data = file.read_bytes()
-            if SECRET.search(data):
-                raise ValueError(f'Possible credential detected; export blocked: {file}')
-            files[file.relative_to(skill).as_posix()] = data
-        result[skill.name] = files
+        result[skill.name] = collect_skill(skill)
     if not result:
         raise ValueError('No user skills found; refusing an empty export')
     return result
@@ -94,8 +106,22 @@ def main():
     parser.add_argument('--evidence', required=True)
     parser.add_argument('--validation', required=True)
     parser.add_argument('--push', action='store_true')
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
+    if args.dry_run:
+        if args.push:
+            parser.error('--dry-run cannot be combined with --push')
+        candidates = collect(args.source.resolve())
+        previous = json.loads((repo / 'versions.json').read_text(encoding='utf-8'))['skills']
+        for name in sorted(set(candidates) | set(previous)):
+            if name not in candidates:
+                print(f'missing  {name}')
+            elif digest(candidates[name]) != previous.get(name, {}).get('sha256'):
+                print(f'changed  {name}')
+            else:
+                print(f'current  {name}')
+        return
     if args.push:
         if git(repo, 'remote', 'get-url', 'origin') != REMOTE:
             raise ValueError('Unexpected origin; refusing to push')
@@ -109,7 +135,7 @@ def main():
     print(f'Exported {len(result["skills"])} user skills; content versions recorded.')
     if args.push:
         # Only repository-owned export and support paths are staged.
-        git(repo, 'add', '--', 'skills', 'versions.json', 'CHANGELOG.md', 'README.md', 'THIRD_PARTY.md', 'UPSTREAM.json', 'LICENSES', 'scripts', 'tests', 'config', '.gitignore', 'AGENTS.md')
+        git(repo, 'add', '--', 'skills', 'versions.json', 'CHANGELOG.md', 'README.md', 'THIRD_PARTY.md', 'UPSTREAM.json', 'LICENSES', 'scripts', 'tests', 'config', '.gitignore', '.gitattributes', 'AGENTS.md')
         if git(repo, 'diff', '--cached', '--name-only'):
             message = 'chore(skills): ' + args.reason.replace('\n', ' ')[:100]
             git(repo, 'commit', '-m', message)

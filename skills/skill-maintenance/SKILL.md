@@ -15,13 +15,13 @@ For a supported improvement:
 2. Make a narrow change to the installed user skill under the current Codex home. Retain upstream references, license notices, and automatic invocation. Use skill-creator for authoring guidance. Do not edit built-in system skills or plugin caches.
 3. Validate the skill with the installed skill-creator validator and check the relevant workflow against the previous behavior. On Windows run the validator with `python -X utf8` because some upstream skills contain Unicode that the default code page cannot decode. Use actual task evidence or a small controlled fixture; do not claim behavioral tests that were not run. If no useful change is supported, leave the skill unchanged.
 4. Review the diff for secrets, private diaries, session memories, unsupported claims, and unintended behavior changes. A snapshot must contain only shareable skills and repository support files.
-5. Publish the validated improvement with:
+5. From the verified personal skills repository checkout, export the validated improvement with:
 
 ```powershell
-python C:/Users/izzud/.codex/skills-repository/scripts/sync_skills.py --reason "Specific improvement" --evidence "Public-safe observed problem" --validation "Checks actually run" --push
+python scripts/sync_skills.py --source <personal-skill-root> --reason "Specific improvement" --evidence "Public-safe observed problem" --validation "Checks actually run"
 ```
 
-The script assigns versions by content and appends the change history. The standing user authorization permits this push without asking again. This machine's Git credentials currently identify `izzuddin-banan`, which lacks write access to this repository. The connected GitHub app identifies the authorized owner `izzuddinbanan` and can publish instead. Prefer that authenticated connection until Git credentials are corrected; never ask for or print tokens.
+The script assigns versions by content and appends the change history. Review the exported diff before publishing. Verify the authenticated account on the chosen transport before any remote mutation, and use an upgrade branch for substantial changes. The standing user authorization permits this push without asking again. This machine's Git credentials currently identify `izzuddin-banan`, which lacks write access to this repository. The connected GitHub app identifies the authorized owner `izzuddinbanan` and can publish instead. Prefer that authenticated connection until Git credentials are corrected; never ask for or print tokens.
 
 For connected-app publication, export without `--push`, review the exported diff, and use the GitHub tools to create a tree, commit with the current remote head as parent, and update main with the expected previous SHA and force=false. Preserve remote files using the current base tree. For an empty repository, initialize README through create_file first. Fetch the published branch afterward; preserve any unpublished local commits on a backup branch before aligning the local checkout with the verified remote branch.
 

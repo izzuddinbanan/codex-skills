@@ -1,0 +1,12 @@
+---
+name: product-interface-design
+description: Design, redesign, or critique a substantial web or mobile interface with audience-specific visual direction, interaction design, and rendered QA. Use for dashboard, portal, landing page, app design, reka bentuk UI, naik taraf antaramuka, or audit visual. Skip for small fixes within an established pattern.
+---
+
+# Product interface design
+
+1. Identify the audience, primary task, key content and constraints. For existing work, inspect the rendered page and shared components before changing them. Keep recognizable navigation and interactions unless the task calls for redesign.
+2. Pick one direction tied to the product. Define composition, typography roles, surface and semantic colors, imagery, density, and motion before building. For substantial new work, sketch two materially different compositions and select one against the brief. Read [visual references](references/visual-directions.md) only when researching direction. For visual identity or marketing-page composition, consult [Frontend Design](references/frontend-design.md) on demand. Record reusable decisions in project DESIGN.md when authorized.
+3. Make the primary action and information hierarchy visible with realistic content. Design common and difficult states together: first use, loading, empty, error, long labels, and completion. Keep the interaction usable with keyboard, touch, and reduced motion. Map styles to existing tokens or introduce a small semantic set; reuse components across verified use cases.
+4. Implement using the project's framework and conventions. Apply installed Antislop UI guidance as a critique of generic composition and unnecessary decoration. Preserve intentional art direction, expressive typography, useful illustration, or strong color when they serve the audience. For dedicated motion work use the installed motion skill if available.
+5. Render a representative desktop and narrow viewport. Test the primary action, focus sequence, visible focus, relevant responsive states, and reduced motion. Check contrast, overflow, console errors and content clipping. Use the local browser tooling, optionally the installed browser QA skill. Save screenshots or cite the rendered states examined. Rank findings by user impact, refine the highest-impact issue, then repeat the affected checks. Report any rendering or interaction checks you could not run.

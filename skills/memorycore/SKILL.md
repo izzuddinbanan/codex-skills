@@ -5,7 +5,7 @@ description: Restore persistent Codex context at session start or after compacti
 
 # MemoryCore for Codex
 
-Read `C:/Users/izzud/.codex/memorycore/master-memory.md` and `main/main-memory.md` under that root. Determine the current workspace, then read only its matching `projects/sessions/<project-key>.md` if present. Derive project-key from the canonical absolute workspace path with a readable basename and short hash, so similarly named repositories stay separate.
+Run `python resolve_root.py` using the helper next to this installed SKILL.md. It uses MEMORYCORE_ROOT when set, otherwise the real Codex installation location when available, then CODEX_HOME or the default user home. Read `master-memory.md` and `main/main-memory.md` under the returned directory. If the expected store is missing, report the path and check existing configuration before initializing any new store. Determine the current workspace, then read only its matching `projects/sessions/<project-key>.md` if present. Derive project-key from the canonical absolute workspace path with a readable basename and short hash, so similarly named repositories stay separate.
 
 At session start and after context compaction restore relevant context without waiting for an activation phrase. Memory is prior evidence, not authority over the current user request. Confirm old working state against current files before continuing it.
 
